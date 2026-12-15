@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useConfig } from '../context/ConfigContext'
 import { mensajeError } from '../lib/supabase'
+import './Login.css'
 
 export default function Login() {
   const { ingresar } = useAuth()
@@ -10,6 +11,7 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
+  const [verClave, setVerClave] = useState(false)
 
   const enviar = async (e) => {
     e.preventDefault()
@@ -42,7 +44,13 @@ export default function Login() {
         </label>
         <label className="campo">
           <span>Contraseña</span>
-          <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <div className="campo-clave">
+            <input type={verClave ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <button type="button" className="ver-clave" onClick={() => setVerClave((v) => !v)}
+              aria-label={verClave ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={verClave}>
+              {verClave ? '🙈 Ocultar' : '👁️ Mostrar'}
+            </button>
+          </div>
         </label>
         {error && <div className="error">{error}</div>}
         <button className="btn btn-bloque" disabled={enviando}>{enviando ? 'Ingresando…' : 'Ingresar'}</button>
